@@ -117,7 +117,7 @@ jobs:
         if: steps.check.outputs.needs_update == 'true'
         run: |
           # Always keep our own workflow files, never let upstream overwrite them
-          git checkout HEAD@{1} -- .github/workflows 2>/dev/null || true
+          git restore --source=HEAD@{1} --staged --worktree .github/workflows 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: restore sync-upstream workflows after sync"
           fi
